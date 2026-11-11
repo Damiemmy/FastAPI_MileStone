@@ -1,0 +1,4 @@
+1.) pip install "fastapi[standard]": To install dependencies
+
+2.)fastapi dev main.py: To run command
+3.)python -m pip install email-validator
