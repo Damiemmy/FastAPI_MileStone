@@ -2,3 +2,32 @@
 
 2.)fastapi dev main.py: To run command
 3.)python -m pip install email-validator
+
+4.)
+
+
+birthday_messaging/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── routers/
+│   │   ├── messages.py
+│   │   └── users.py
+│   │
+│   ├── schemas/
+│   │   └── messages.py
+│   │
+│   ├── services/
+│   │   └── message_service.py
+│   │
+│   ├── models/
+│   │   └── message.py
+│   │
+│   ├── dependencies/
+│   │   └── authentication.py
+│   │
+│   └── database/
+│       └── connection.py
+│
+└── requirements.txt
