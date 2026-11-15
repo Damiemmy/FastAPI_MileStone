@@ -1,27 +1,28 @@
+from fastapi import FastAPI
 
-from fastapi import FastAPI, Depends, HTTPException
+app=FastAPI(title="BirthdayMessaing API")
 
-app = FastAPI()
-
-
-def get_current_user():
-    user = {
-        "id": 1,
-        "username": "damisa",
-        "is_authenticated": True
+@app.get("/")
+def home():
+    return{
+        "you are welcome to Birthday messaging"
     }
 
-    if not user["is_authenticated"]:
-        raise HTTPException(
-            status_code=401,
-            detail="Authentication required"
-        )
+@app.get("/student-id/{id}/")
+def get_student_id(id:int):
+    return{
+        f"your id is {id},welcome to birthdaymessaging"
+    }
 
-    return user
+@app.get('/name-of-student/{name}/')
+def get_name_of_student(name:str):
+    return{
+        f"your username is {name},welcome to birthday messaging"
+    }
 
-@app.get("/profile")
-def get_profile(user: dict = Depends(get_current_user)):
-    return {
-        "message": "Welcome to your profile",
-        "user": user
+
+@app.get('/department/{name}/{department}/')
+def get_department(name:str,department:str):
+    return{
+        f"hello {name} welcome to {department} department"
     }
