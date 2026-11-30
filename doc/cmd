@@ -1,0 +1,12 @@
+
+--------#to create a new user and database in PostgreSQL, you can use the following SQL commands:--------
+
+CREATE USER command_user WITH PASSWORD 'strong_password';
+
+CREATE DATABASE command_center
+OWNER command_user;
+
+---or---
+
+CREATE USER command_user WITH PASSWORD 'strong_password';
+CREATE DATABASE command_center

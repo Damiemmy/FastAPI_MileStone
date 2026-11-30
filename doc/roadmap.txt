@@ -1,0 +1,25 @@
+FastAPI fundamentals
+(Covered)
+Routes, Pydantic, request/response handling and dependency injection.
+
+SQLAlchemy 2
+(Core concepts covered)
+Models, CRUD, foreign keys, relationships and queries.
+
+PostgreSQL
+Database connection, configuration, constraints, transactions and production database practices.
+
+Alembic
+Migration configuration, revision generation, upgrades and downgrades.
+
+Authentication and RBAC
+JWT, password hashing, users, roles, permissions and protected endpoints.
+
+Professional API design
+Routers, schemas, services, error handling, pagination and OpenAPI documentation.
+
+Command Center backend implementation
+Services, incidents, monitoring records, activity logs, alerts and approved operational workflows.
+
+Production engineering
+Pytest, Docker, observability, logging and deployment.

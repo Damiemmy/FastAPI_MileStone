@@ -85,3 +85,41 @@ def home():
     return {
         "message": "welcome to birthday messaging"
     }
+
+
+
+from sqlalchemy.orm import mapped_column,Mapped,relationship
+from sqlalchemy import String,ForeignKey
+from sqlalchemy import ForeignKey, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+class Service(Base):
+    __tablename__ = "services"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(100))
+
+    incidents: Mapped[list["Incident"]] = relationship(
+        back_populates="service"
+    )
+
+class Incident(Base):
+    __tablename__ = "incidents"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+
+    title: Mapped[str] = mapped_column(String(255))
+
+    severity: Mapped[str] = mapped_column(String(50))
+
+    service_id: Mapped[int] = mapped_column(
+        ForeignKey("services.id")
+    )
+
+
+@app.get("/incidents", response_model=list[dict])
+def get_incidents(db: Session = Depends(get_db)):
+    incidents = db.execute(select(Incident)).scalars().all()
+    if not incidents:
+        raise HTTPException(status_code=404, detail="No incidents found")
+    return incidents
