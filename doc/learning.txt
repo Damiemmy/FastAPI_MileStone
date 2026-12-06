@@ -6,7 +6,8 @@
 4.)pip install "sqlalchemy>=2.0" "psycopg[binary]" "fastapi[standard]" pydantic-settings
 5.)alembic revision --autogenerate -m "create services table"
 6.)alembic upgrade head
-
+7.)pip install "pyjwt[crypto]" "pwdlib[argon2]" python-multipart
+8.)code alembic/env.py
 
 birthday_messaging/
 │
